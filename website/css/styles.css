@@ -1,0 +1,263 @@
+/**
+ * Estilo "CyberDoge Synthwave"
+ * Diseñado para la landing page o documentación de DogeNode.
+ * Compacto y Optimizado para Cloudflare Pages y GitHub.
+ */
+
+/* 1. Variables y Configuración Base */
+:root {
+    --color-bg-dark: #1f2030; /* Fondo Oscuro Profundo */
+    --color-primary-neon: #ff66ff; /* Magenta Neón (Doge-Node Glow) */
+    --color-secondary-neon: #66ccff; /* Cian Neón (Ancho de banda) */
+    --color-text-light: #f0f0f5;
+    --color-text-subtle: #999aae;
+    --font-heading: 'Share Tech Mono', monospace; /* Fuente Tecnológica */
+    --font-body: 'Inter', sans-serif;
+    --border-radius-base: 8px;
+    --shadow-neon-primary: 0 0 15px var(--color-primary-neon);
+    --shadow-neon-secondary: 0 0 10px var(--color-secondary-neon);
+}
+
+/* Importar fuente futurista/mono (asumiendo que se hace en <head> del HTML) */
+/* @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Inter:wght@400;600;800&display=swap'); */
+
+/* 2. Estilos Globales y Reset Básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--color-bg-dark);
+    color: var(--color-text-light);
+    line-height: 1.6;
+    padding-top: 60px; /* Espacio para el Navbar fijo */
+}
+
+a {
+    color: var(--color-secondary-neon);
+    text-decoration: none;
+    transition: color 0.3s, text-shadow 0.3s;
+}
+
+a:hover {
+    color: var(--color-primary-neon);
+    text-shadow: var(--shadow-neon-primary);
+}
+
+/* 3. Layout y Contenedores */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+section {
+    padding: 80px 0;
+    position: relative;
+}
+
+/* 4. Tipografía */
+h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    color: var(--color-text-light);
+    text-shadow: 1px 1px 5px rgba(255, 255, 255, 0.1);
+    margin-bottom: 0.75em;
+    font-weight: 800;
+}
+
+h1 {
+    font-size: 3rem;
+    line-height: 1.1;
+    text-shadow: var(--shadow-neon-primary);
+}
+
+h2 {
+    font-size: 2rem;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--color-secondary-neon);
+    display: inline-block;
+}
+
+p {
+    margin-bottom: 1rem;
+    color: var(--color-text-subtle);
+}
+
+/* 5. Componentes Principales */
+
+/* Navbar Fijo */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: rgba(31, 32, 48, 0.95); /* Semi-transparente */
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    padding: 15px 0;
+    backdrop-filter: blur(5px);
+}
+
+.navbar-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo-text {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 800;
+    background: linear-gradient(90deg, var(--color-primary-neon), var(--color-secondary-neon));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: var(--shadow-neon-secondary);
+}
+
+.nav-links a {
+    margin-left: 25px;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+}
+
+/* Botones (CTAs) */
+.btn-primary {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--color-primary-neon), #ff99e6);
+    color: var(--color-bg-dark);
+    font-family: var(--font-heading);
+    padding: 12px 30px;
+    border-radius: var(--border-radius-base);
+    border: none;
+    font-weight: 800;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: var(--shadow-neon-primary);
+    transition: all 0.3s;
+}
+
+.btn-primary:hover {
+    box-shadow: 0 0 25px var(--color-primary-neon);
+    transform: translateY(-2px);
+    color: var(--color-bg-dark); /* Evitar cambio de color de texto en hover */
+    text-shadow: none;
+}
+
+/* Sección Héroe/Banner */
+.hero-section {
+    padding: 120px 0;
+    text-align: center;
+    background-image: linear-gradient(rgba(31, 32, 48, 0.8), var(--color-bg-dark)), url('placeholder-background.jpg'); /* Reemplazar con tu imagen */
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-tagline {
+    font-family: var(--font-heading);
+    color: var(--color-secondary-neon);
+    font-size: 1.25rem;
+    margin-bottom: 20px;
+}
+
+/* Grid de Características */
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.feature-card {
+    background-color: #2a2b40;
+    padding: 30px;
+    border-radius: var(--border-radius-base);
+    border: 1px solid #3d3e5b;
+    transition: transform 0.3s, border-color 0.3s;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--color-primary-neon);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4), 0 0 10px var(--color-primary-neon);
+}
+
+.feature-icon {
+    font-size: 2rem;
+    color: var(--color-primary-neon);
+    margin-bottom: 15px;
+}
+
+.feature-card h3 {
+    font-size: 1.25rem;
+    margin-bottom: 10px;
+}
+
+/* Footer */
+.footer {
+    padding: 40px 0;
+    background-color: #141520;
+    text-align: center;
+    border-top: 1px solid #3d3e5b;
+}
+
+.footer p {
+    margin: 0;
+    font-size: 0.85rem;
+}
+
+.social-links a {
+    margin: 0 10px;
+    font-size: 1.2rem;
+}
+
+/* 6. Responsividad Móvil */
+@media (max-width: 768px) {
+    body {
+        padding-top: 50px;
+    }
+
+    .navbar {
+        padding: 10px 0;
+    }
+
+    .navbar-content {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .nav-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .nav-links a {
+        margin: 0;
+    }
+
+    .hero-section {
+        padding: 80px 0;
+    }
+
+    h1 {
+        font-size: 2.2rem;
+    }
+
+    h2 {
+        font-size: 1.6rem;
+    }
+
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+}
